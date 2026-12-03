@@ -7,6 +7,8 @@
 [ext_resource type="Environment" uid="uid://dodb15h6v0udy" path="res://assets/globalEnvironment.tres" id="5_tbgi4"]
 [ext_resource type="Material" uid="uid://c8kaxq0gakere" path="res://assets/infiniteGridMaterial.tres" id="6_tefeu"]
 [ext_resource type="Script" uid="uid://ci27qunxgarnn" path="res://locked_camera.gd" id="7_o6xl0"]
+[ext_resource type="PackedScene" uid="uid://bhctwcp4dm66d" path="res://scenes/dresser.tscn" id="8_tipki"]
+[ext_resource type="PackedScene" uid="uid://b8qkbgt24p244" path="res://scenes/option_wheel.tscn" id="9_85g3d"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_tbgi4"]
 size = Vector2(3, 3)
@@ -63,3 +65,7 @@ size = 13.0
 [node name="MeshInstance3D" type="MeshInstance3D" parent="FreeCamera2/Camera3D2" unique_id=1410696874]
 material_override = ExtResource("6_tefeu")
 mesh = SubResource("QuadMesh_tbgi4")
+
+[node name="Dresser" parent="." unique_id=110775060 instance=ExtResource("8_tipki")]
+transform = Transform3D(-2.31, 0, -3.4880028e-07, 0, 2.31, 0, 3.4880028e-07, 0, -2.31, -4.0145664, 1.0904846, 4.494529)
+option_wheel_scene = ExtResource("9_85g3d")

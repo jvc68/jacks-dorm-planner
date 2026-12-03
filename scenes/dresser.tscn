@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bhctwcp4dm66d"]
+
+[ext_resource type="Script" uid="uid://c277kats84yt6" path="res://scripts/item_wheel.gd" id="1_n0pgm"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1lu8v"]
+albedo_color = Color(0.4238408, 0.26791936, 0.14032194, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n0pgm"]
+albedo_color = Color(0.52592516, 0.33829, 0.1873602, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kbjaj"]
+albedo_color = Color(0.5254902, 0.3372549, 0.1882353, 1)
+
+[node name="Node3D" type="Node3D" unique_id=110775060]
+script = ExtResource("1_n0pgm")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=790303954]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.083465576, 0)
+use_collision = true
+size = Vector3(1.512207, 1.0663452, 1)
+material = SubResource("StandardMaterial3D_1lu8v")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGBox3D" unique_id=221344748]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28475207, 0.5239786)
+size = Vector3(1.3618164, 0.34655762, 0.052246094)
+material = SubResource("StandardMaterial3D_n0pgm")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGBox3D" unique_id=1284536456]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.18732241, 0.5239786)
+size = Vector3(1.3618164, 0.34655762, 0.052246094)
+material = SubResource("StandardMaterial3D_kbjaj")

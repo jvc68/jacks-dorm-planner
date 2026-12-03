@@ -1,0 +1,195 @@
+[gd_scene format=3 uid="uid://b8qkbgt24p244"]
+
+[ext_resource type="Texture2D" uid="uid://bfohh6mis2r3h" path="res://assets/img/rotate.png" id="1_kxccn"]
+[ext_resource type="Texture2D" uid="uid://5fsv5kptjuj2" path="res://assets/img/center.png" id="2_1ye4y"]
+[ext_resource type="Texture2D" uid="uid://di7e4lrj0toxp" path="res://assets/img/trash.png" id="3_yo6ng"]
+[ext_resource type="Texture2D" uid="uid://dx8if68odwjod" path="res://assets/img/close.png" id="4_fwubj"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7ohh3"]
+corner_radius_top_left = 45
+corner_radius_top_right = 45
+corner_radius_bottom_right = 45
+corner_radius_bottom_left = 45
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ofj2r"]
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tc2fa"]
+bg_color = Color(0.8627451, 0.8627451, 0.8627451, 1)
+corner_radius_top_left = 45
+corner_radius_top_right = 45
+corner_radius_bottom_right = 45
+corner_radius_bottom_left = 45
+
+[node name="Control" type="Control" unique_id=827594840]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1760.0
+offset_bottom = -1160.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(10, 10)
+
+[node name="Panel" type="Panel" parent="." unique_id=1770300317]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_7ohh3")
+
+[node name="Button5" type="Button" parent="." unique_id=2054449758]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 1.0
+offset_right = 28.999996
+offset_bottom = 13.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_ofj2r")
+
+[node name="Button4" type="Button" parent="." unique_id=1537903257]
+layout_mode = 0
+offset_left = -1.0
+offset_top = 24.0
+offset_right = 17.999998
+offset_bottom = 36.34472
+rotation = 5.0265484
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_ofj2r")
+
+[node name="Button3" type="Button" parent="." unique_id=535511706]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 41.0
+offset_right = 36.0
+offset_bottom = 53.71587
+rotation = 3.7699113
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_ofj2r")
+
+[node name="Button2" type="Button" parent="." unique_id=1255583660]
+layout_mode = 0
+offset_left = 39.0
+offset_top = 30.0
+offset_right = 58.0
+offset_bottom = 42.4121
+rotation = 2.5132742
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_ofj2r")
+
+[node name="Button" type="Button" parent="." unique_id=2135567808]
+layout_mode = 0
+offset_left = 35.000004
+offset_top = 5.0
+offset_right = 54.000004
+offset_bottom = 17.646818
+rotation = 1.2566371
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_ofj2r")
+
+[node name="Panel2" type="Panel" parent="." unique_id=1745018199]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 9.0
+offset_right = 49.0
+offset_bottom = 49.0
+scale = Vector2(0.55, 0.55)
+theme_override_styles/panel = SubResource("StyleBoxFlat_tc2fa")
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=547512886]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 21.0
+offset_bottom = 40.0
+color = Color(0.8627451, 0.8627451, 0.8627451, 1)
+
+[node name="ColorRect3" type="ColorRect" parent="." unique_id=1938828101]
+layout_mode = 0
+offset_left = 21.040813
+offset_top = 19.737545
+offset_right = 22.040813
+offset_bottom = 40.70945
+rotation = 1.2566371
+color = Color(0.8627451, 0.8627451, 0.8627451, 1)
+
+[node name="ColorRect4" type="ColorRect" parent="." unique_id=2147256269]
+layout_mode = 0
+offset_left = 21.0
+offset_top = 20.0
+offset_right = 22.0
+offset_bottom = 40.549255
+rotation = 2.5132742
+color = Color(0.8627451, 0.8627451, 0.8627451, 1)
+
+[node name="ColorRect5" type="ColorRect" parent="." unique_id=670144638]
+layout_mode = 0
+offset_left = 21.0
+offset_top = 21.000004
+offset_right = 22.0
+offset_bottom = 41.185867
+rotation = 3.7699113
+color = Color(0.8627451, 0.8627451, 0.8627451, 1)
+
+[node name="ColorRect6" type="ColorRect" parent="." unique_id=601590137]
+layout_mode = 0
+offset_left = 20.284412
+offset_top = 20.843214
+offset_right = 21.284412
+offset_bottom = 40.229145
+rotation = 5.0265484
+color = Color(0.8627451, 0.8627451, 0.8627451, 1)
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1243182971]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 29.0
+offset_right = 14.0
+offset_bottom = 36.0
+mouse_filter = 2
+texture = ExtResource("1_kxccn")
+expand_mode = 1
+flip_h = true
+
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=2107157941]
+layout_mode = 0
+offset_left = 26.0
+offset_top = 29.0
+offset_right = 33.0
+offset_bottom = 36.0
+mouse_filter = 2
+texture = ExtResource("1_kxccn")
+expand_mode = 1
+
+[node name="TextureRect3" type="TextureRect" parent="." unique_id=1520464535]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 12.0
+offset_right = 9.0
+offset_bottom = 19.0
+mouse_filter = 2
+texture = ExtResource("2_1ye4y")
+expand_mode = 1
+
+[node name="TextureRect4" type="TextureRect" parent="." unique_id=1988977294]
+layout_mode = 0
+offset_left = 31.0
+offset_top = 12.0
+offset_right = 38.0
+offset_bottom = 19.0
+mouse_filter = 2
+texture = ExtResource("3_yo6ng")
+expand_mode = 1
+
+[node name="TextureRect5" type="TextureRect" parent="." unique_id=693187562]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 2.0
+offset_right = 24.0
+offset_bottom = 9.0
+mouse_filter = 2
+texture = ExtResource("4_fwubj")
+expand_mode = 1
