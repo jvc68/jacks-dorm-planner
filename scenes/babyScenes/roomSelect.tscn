@@ -1,0 +1,392 @@
+[gd_scene format=3 uid="uid://caobp7d6n6y37"]
+
+[ext_resource type="Theme" uid="uid://bb8671whacxvp" path="res://assets/baseTheme.tres" id="1_x6svs"]
+[ext_resource type="Texture2D" uid="uid://bknnx4pg0xpve" path="res://assets/img/house.png" id="2_c6qu7"]
+[ext_resource type="Script" uid="uid://gvlheerrlc5v" path="res://scripts/roomButton.gd" id="2_m4br2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x6svs"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+corner_detail = 5
+shadow_color = Color(0, 0, 0, 0.5372549)
+shadow_size = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2igwx"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.9079417, 0.9079417, 0.90794164, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m4br2"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_egsiu"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(18.892157, 18.892157, 18.892157, 1)
+border_width_bottom = 6
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c6qu7"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+border_width_right = 6
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p6kj8"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.78431374, 0.78431374, 0.78431374, 1)
+border_width_bottom = 6
+border_color = Color(0, 0, 0, 1)
+corner_detail = 5
+
+[node name="RoomSelect" type="Control" unique_id=1017566877]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="bg" type="Panel" parent="." unique_id=1138456083]
+layout_mode = 0
+offset_right = 1803.0
+offset_bottom = 1212.0
+theme = ExtResource("1_x6svs")
+
+[node name="searchPanel" type="Panel" parent="." unique_id=584920542]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -266.25
+offset_top = 69.0
+offset_right = 266.25
+offset_bottom = 332.0
+grow_horizontal = 2
+theme = ExtResource("1_x6svs")
+theme_override_styles/panel = SubResource("StyleBoxFlat_x6svs")
+
+[node name="Label" type="Label" parent="searchPanel" unique_id=1566416727]
+layout_mode = 0
+offset_left = 16.5
+offset_top = 21.0
+offset_right = 507.5
+offset_bottom = 85.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 34
+text = "Search For Your Room"
+
+[node name="TextEdit" type="TextEdit" parent="searchPanel" unique_id=768642655]
+layout_mode = 0
+offset_left = 37.5
+offset_top = 170.0
+offset_right = 431.0
+offset_bottom = 213.0
+placeholder_text = "Enter your room #"
+
+[node name="OptionButton" type="OptionButton" parent="searchPanel" unique_id=2055130731]
+layout_mode = 0
+offset_left = 37.5
+offset_top = 91.0
+offset_right = 232.5
+offset_bottom = 135.0
+selected = 0
+item_count = 4
+popup/item_0/text = "Alan Hall"
+popup/item_0/id = 0
+popup/item_1/text = "McKay Village"
+popup/item_1/id = 1
+popup/item_2/text = "South Village"
+popup/item_2/id = 2
+popup/item_3/text = "Cowden"
+popup/item_3/id = 3
+
+[node name="bg2" type="Panel" parent="." unique_id=552575952]
+layout_mode = 0
+offset_left = 63.0
+offset_top = 395.0
+offset_right = 1780.0
+offset_bottom = 1184.0
+theme = ExtResource("1_x6svs")
+theme_override_styles/panel = SubResource("StyleBoxFlat_2igwx")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1349549040]
+layout_mode = 0
+offset_left = 89.0
+offset_top = 427.0
+offset_right = 1750.0
+offset_bottom = 1162.0
+
+[node name="GridContainer" type="GridContainer" parent="ScrollContainer" unique_id=1245262030]
+layout_mode = 2
+theme_override_constants/h_separation = 190
+theme_override_constants/v_separation = 100
+columns = 3
+
+[node name="individualRoom" type="Panel" parent="ScrollContainer/GridContainer" unique_id=1068243925]
+custom_minimum_size = Vector2(426, 375)
+layout_mode = 2
+theme = ExtResource("1_x6svs")
+theme_override_styles/panel = SubResource("StyleBoxFlat_m4br2")
+script = ExtResource("2_m4br2")
+
+[node name="Button" type="Button" parent="ScrollContainer/GridContainer/individualRoom" unique_id=631592002]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 3.0
+offset_right = 424.0
+offset_bottom = 250.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_egsiu")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_c6qu7")
+theme_override_styles/hover = SubResource("StyleBoxFlat_p6kj8")
+icon = ExtResource("2_c6qu7")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Label" type="Label" parent="ScrollContainer/GridContainer/individualRoom" unique_id=1310339740]
+layout_mode = 0
+offset_left = 17.5
+offset_top = 262.0
+offset_right = 238.5
+offset_bottom = 355.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+text = "Room: #121
+Building: Allen"
+
+[node name="individualRoom2" type="Panel" parent="ScrollContainer/GridContainer" unique_id=1675702047]
+custom_minimum_size = Vector2(426, 375)
+layout_mode = 2
+theme = ExtResource("1_x6svs")
+theme_override_styles/panel = SubResource("StyleBoxFlat_m4br2")
+script = ExtResource("2_m4br2")
+
+[node name="Button" type="Button" parent="ScrollContainer/GridContainer/individualRoom2" unique_id=607066930]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 3.0
+offset_right = 424.0
+offset_bottom = 250.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_egsiu")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_c6qu7")
+theme_override_styles/hover = SubResource("StyleBoxFlat_p6kj8")
+icon = ExtResource("2_c6qu7")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Label" type="Label" parent="ScrollContainer/GridContainer/individualRoom2" unique_id=963475644]
+layout_mode = 0
+offset_left = 17.5
+offset_top = 262.0
+offset_right = 238.5
+offset_bottom = 355.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+text = "Room: #122
+Building: Allen"
+
+[node name="individualRoom3" type="Panel" parent="ScrollContainer/GridContainer" unique_id=922962963]
+custom_minimum_size = Vector2(426, 375)
+layout_mode = 2
+theme = ExtResource("1_x6svs")
+theme_override_styles/panel = SubResource("StyleBoxFlat_m4br2")
+script = ExtResource("2_m4br2")
+
+[node name="Button" type="Button" parent="ScrollContainer/GridContainer/individualRoom3" unique_id=1476632178]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 3.0
+offset_right = 424.0
+offset_bottom = 250.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_egsiu")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_c6qu7")
+theme_override_styles/hover = SubResource("StyleBoxFlat_p6kj8")
+icon = ExtResource("2_c6qu7")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Label" type="Label" parent="ScrollContainer/GridContainer/individualRoom3" unique_id=413041492]
+layout_mode = 0
+offset_left = 17.5
+offset_top = 262.0
+offset_right = 238.5
+offset_bottom = 355.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+text = "Room: #123
+Building: Allen"
+
+[node name="individualRoom4" type="Panel" parent="ScrollContainer/GridContainer" unique_id=109036675]
+custom_minimum_size = Vector2(426, 375)
+layout_mode = 2
+theme = ExtResource("1_x6svs")
+theme_override_styles/panel = SubResource("StyleBoxFlat_m4br2")
+script = ExtResource("2_m4br2")
+
+[node name="Button" type="Button" parent="ScrollContainer/GridContainer/individualRoom4" unique_id=135055016]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 3.0
+offset_right = 424.0
+offset_bottom = 250.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_egsiu")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_c6qu7")
+theme_override_styles/hover = SubResource("StyleBoxFlat_p6kj8")
+icon = ExtResource("2_c6qu7")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Label" type="Label" parent="ScrollContainer/GridContainer/individualRoom4" unique_id=309183442]
+layout_mode = 0
+offset_left = 17.5
+offset_top = 262.0
+offset_right = 238.5
+offset_bottom = 355.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+text = "Room: #124
+Building: Allen"
+
+[node name="individualRoom5" type="Panel" parent="ScrollContainer/GridContainer" unique_id=1693476233]
+custom_minimum_size = Vector2(426, 375)
+layout_mode = 2
+theme = ExtResource("1_x6svs")
+theme_override_styles/panel = SubResource("StyleBoxFlat_m4br2")
+script = ExtResource("2_m4br2")
+
+[node name="Button" type="Button" parent="ScrollContainer/GridContainer/individualRoom5" unique_id=1044563098]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 3.0
+offset_right = 424.0
+offset_bottom = 250.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_egsiu")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_c6qu7")
+theme_override_styles/hover = SubResource("StyleBoxFlat_p6kj8")
+icon = ExtResource("2_c6qu7")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Label" type="Label" parent="ScrollContainer/GridContainer/individualRoom5" unique_id=302554396]
+layout_mode = 0
+offset_left = 17.5
+offset_top = 262.0
+offset_right = 238.5
+offset_bottom = 355.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+text = "Room: #125
+Building: Allen"
+
+[node name="individualRoom6" type="Panel" parent="ScrollContainer/GridContainer" unique_id=1106351012]
+custom_minimum_size = Vector2(426, 375)
+layout_mode = 2
+theme = ExtResource("1_x6svs")
+theme_override_styles/panel = SubResource("StyleBoxFlat_m4br2")
+script = ExtResource("2_m4br2")
+
+[node name="Button" type="Button" parent="ScrollContainer/GridContainer/individualRoom6" unique_id=1161869179]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 3.0
+offset_right = 424.0
+offset_bottom = 250.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_egsiu")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_c6qu7")
+theme_override_styles/hover = SubResource("StyleBoxFlat_p6kj8")
+icon = ExtResource("2_c6qu7")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Label" type="Label" parent="ScrollContainer/GridContainer/individualRoom6" unique_id=151905799]
+layout_mode = 0
+offset_left = 17.5
+offset_top = 262.0
+offset_right = 238.5
+offset_bottom = 355.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+text = "Room: #126
+Building: Allen"
+
+[node name="individualRoom7" type="Panel" parent="ScrollContainer/GridContainer" unique_id=622752852]
+custom_minimum_size = Vector2(426, 375)
+layout_mode = 2
+theme = ExtResource("1_x6svs")
+theme_override_styles/panel = SubResource("StyleBoxFlat_m4br2")
+script = ExtResource("2_m4br2")
+
+[node name="Button" type="Button" parent="ScrollContainer/GridContainer/individualRoom7" unique_id=574713602]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 3.0
+offset_right = 424.0
+offset_bottom = 250.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_egsiu")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_c6qu7")
+theme_override_styles/hover = SubResource("StyleBoxFlat_p6kj8")
+icon = ExtResource("2_c6qu7")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Label" type="Label" parent="ScrollContainer/GridContainer/individualRoom7" unique_id=305034587]
+layout_mode = 0
+offset_left = 17.5
+offset_top = 262.0
+offset_right = 238.5
+offset_bottom = 355.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+text = "Room: #128
+Building: Allen"
+
+[connection signal="pressed" from="ScrollContainer/GridContainer/individualRoom/Button" to="ScrollContainer/GridContainer/individualRoom" method="_on_button_pressed"]
+[connection signal="pressed" from="ScrollContainer/GridContainer/individualRoom2/Button" to="ScrollContainer/GridContainer/individualRoom2" method="_on_button_pressed"]
+[connection signal="pressed" from="ScrollContainer/GridContainer/individualRoom3/Button" to="ScrollContainer/GridContainer/individualRoom3" method="_on_button_pressed"]
+[connection signal="pressed" from="ScrollContainer/GridContainer/individualRoom4/Button" to="ScrollContainer/GridContainer/individualRoom4" method="_on_button_pressed"]
+[connection signal="pressed" from="ScrollContainer/GridContainer/individualRoom5/Button" to="ScrollContainer/GridContainer/individualRoom5" method="_on_button_pressed"]
+[connection signal="pressed" from="ScrollContainer/GridContainer/individualRoom6/Button" to="ScrollContainer/GridContainer/individualRoom6" method="_on_button_pressed"]
+[connection signal="pressed" from="ScrollContainer/GridContainer/individualRoom7/Button" to="ScrollContainer/GridContainer/individualRoom7" method="_on_button_pressed"]

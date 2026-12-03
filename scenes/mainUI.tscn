@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://bknnx4pg0xpve" path="res://assets/img/house.png" id="3_sykos"]
 [ext_resource type="Texture2D" uid="uid://g1spmuaqirln" path="res://assets/img/ruler.png" id="4_ag7bs"]
 [ext_resource type="PackedScene" uid="uid://d1p0bltdafkw4" path="res://scenes/furniture_panels.tscn" id="7_pfenr"]
+[ext_resource type="Script" uid="uid://1uy7oijvvhde" path="res://scripts/return.gd" id="8_ffdxr"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pfenr"]
 content_margin_left = 4.0
@@ -61,6 +62,50 @@ content_margin_right = 4.0
 content_margin_bottom = 4.0
 bg_color = Color(0.78431374, 0.78431374, 0.78431374, 1)
 corner_radius_bottom_right = 20
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ui567"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(18.892157, 18.892157, 18.892157, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 25
+corner_radius_bottom_right = 25
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c4s3y"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 25
+corner_radius_bottom_right = 25
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uvmgo"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.78431374, 0.78431374, 0.78431374, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 25
+corner_radius_bottom_right = 25
 corner_detail = 5
 
 [node name="MainUI" type="Control" unique_id=931437319]
@@ -190,6 +235,27 @@ anchor_bottom = 0.92083335
 [node name="FurniturePanels" parent="." unique_id=757081274 instance=ExtResource("7_pfenr")]
 z_index = 10
 layout_mode = 1
-mouse_filter = 2
+
+[node name="return" type="Button" parent="." unique_id=1136071615]
+layout_mode = 0
+offset_left = 1598.0
+offset_top = 25.0
+offset_right = 1775.0
+offset_bottom = 93.0
+theme = ExtResource("2_75u2n")
+theme_override_styles/normal = SubResource("StyleBoxFlat_ui567")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_c4s3y")
+theme_override_styles/hover = SubResource("StyleBoxFlat_uvmgo")
+script = ExtResource("8_ffdxr")
+
+[node name="Label" type="Label" parent="return" unique_id=1688597973]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 1.0
+offset_right = 164.0
+offset_bottom = 65.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Return"
 
 [connection signal="pressed" from="leftBar/furnish" to="leftBar/furnish" method="_on_pressed"]
+[connection signal="pressed" from="return" to="return" method="_on_button_pressed"]
