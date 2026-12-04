@@ -1,195 +1,179 @@
 [gd_scene format=3 uid="uid://b8qkbgt24p244"]
 
 [ext_resource type="Texture2D" uid="uid://bfohh6mis2r3h" path="res://assets/img/rotate.png" id="1_kxccn"]
+[ext_resource type="Texture2D" uid="uid://cvicykoawvgv4" path="res://assets/img/button.png" id="1_rteyh"]
 [ext_resource type="Texture2D" uid="uid://5fsv5kptjuj2" path="res://assets/img/center.png" id="2_1ye4y"]
+[ext_resource type="Texture2D" uid="uid://bdu3fsmwvsw30" path="res://assets/img/clicked_button.png" id="2_avu3t"]
+[ext_resource type="Texture2D" uid="uid://b2iyt2x2cu32i" path="res://assets/img/hover_button.png" id="3_0wcij"]
 [ext_resource type="Texture2D" uid="uid://di7e4lrj0toxp" path="res://assets/img/trash.png" id="3_yo6ng"]
 [ext_resource type="Texture2D" uid="uid://dx8if68odwjod" path="res://assets/img/close.png" id="4_fwubj"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7ohh3"]
-corner_radius_top_left = 45
-corner_radius_top_right = 45
-corner_radius_bottom_right = 45
-corner_radius_bottom_left = 45
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ofj2r"]
-corner_radius_top_left = 15
-corner_radius_top_right = 15
-corner_radius_bottom_right = 20
-corner_radius_bottom_left = 20
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tc2fa"]
-bg_color = Color(0.8627451, 0.8627451, 0.8627451, 1)
-corner_radius_top_left = 45
-corner_radius_top_right = 45
-corner_radius_bottom_right = 45
-corner_radius_bottom_left = 45
+[ext_resource type="Script" uid="uid://ckbr5b0l04n0l" path="res://scripts/wheel_button.gd" id="4_rqygd"]
+[ext_resource type="Texture2D" uid="uid://3rd28jfiw24g" path="res://assets/img/paint_bucket.png" id="9_b22uv"]
 
 [node name="Control" type="Control" unique_id=827594840]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_right = -1760.0
-offset_bottom = -1160.0
+offset_right = -1400.0
+offset_bottom = -800.0
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(10, 10)
 
-[node name="Panel" type="Panel" parent="." unique_id=1770300317]
+[node name="TextureButton" type="TextureButton" parent="." unique_id=1661900134]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_7ohh3")
+offset_left = 83.0
+offset_top = 281.0
+offset_right = 317.0
+offset_bottom = 399.0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("1_rteyh")
+texture_pressed = ExtResource("2_avu3t")
+texture_hover = ExtResource("3_0wcij")
+script = ExtResource("4_rqygd")
 
-[node name="Button5" type="Button" parent="." unique_id=2054449758]
+[node name="TextureButton2" type="TextureButton" parent="." unique_id=1548789536]
+layout_mode = 0
+offset_left = 87.0
+offset_top = 114.0
+offset_right = 321.0
+offset_bottom = 232.0
+rotation = 1.2566371
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("1_rteyh")
+texture_pressed = ExtResource("2_avu3t")
+texture_hover = ExtResource("3_0wcij")
+script = ExtResource("4_rqygd")
+
+[node name="TextureButton3" type="TextureButton" parent="." unique_id=1584869929]
+layout_mode = 0
+offset_left = 247.0
+offset_top = 66.00001
+offset_right = 481.0
+offset_bottom = 184.00003
+rotation = 2.5132742
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("1_rteyh")
+texture_pressed = ExtResource("2_avu3t")
+texture_hover = ExtResource("3_0wcij")
+script = ExtResource("4_rqygd")
+
+[node name="TextureButton4" type="TextureButton" parent="." unique_id=1814975275]
+layout_mode = 0
+offset_left = 342.0
+offset_top = 203.0
+offset_right = 576.0
+offset_bottom = 321.0
+rotation = 3.7699113
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("1_rteyh")
+texture_pressed = ExtResource("2_avu3t")
+texture_hover = ExtResource("3_0wcij")
+script = ExtResource("4_rqygd")
+
+[node name="TextureButton5" type="TextureButton" parent="." unique_id=245327232]
+layout_mode = 0
+offset_left = 241.00003
+offset_top = 336.0
+offset_right = 475.00003
+offset_bottom = 454.0
+rotation = 5.0265484
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("1_rteyh")
+texture_pressed = ExtResource("2_avu3t")
+texture_hover = ExtResource("3_0wcij")
+script = ExtResource("4_rqygd")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1589783304]
+layout_mode = 0
+offset_left = 198.0
+offset_top = 1.0
+offset_right = 202.0
+offset_bottom = 100.0
+color = Color(0.29411766, 0.29411766, 0.29411766, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=1763019924]
+layout_mode = 0
+offset_left = 388.0
+offset_top = 136.0
+offset_right = 392.0
+offset_bottom = 235.0
+rotation = 1.2566371
+color = Color(0.29411766, 0.29411766, 0.29411766, 1)
+
+[node name="ColorRect3" type="ColorRect" parent="." unique_id=936591133]
+layout_mode = 0
+offset_left = 318.99997
+offset_top = 359.0
+offset_right = 322.99997
+offset_bottom = 458.0
+rotation = 2.5132742
+color = Color(0.29411766, 0.29411766, 0.29411766, 1)
+
+[node name="ColorRect4" type="ColorRect" parent="." unique_id=382490899]
+layout_mode = 0
+offset_left = 85.0
+offset_top = 362.00003
+offset_right = 89.0
+offset_bottom = 461.00003
+rotation = 3.7699113
+color = Color(0.29411766, 0.29411766, 0.29411766, 1)
+
+[node name="ColorRect5" type="ColorRect" parent="." unique_id=103044848]
 layout_mode = 0
 offset_left = 10.0
-offset_top = 1.0
-offset_right = 28.999996
-offset_bottom = 13.0
-focus_mode = 0
-theme_override_styles/normal = SubResource("StyleBoxFlat_ofj2r")
-
-[node name="Button4" type="Button" parent="." unique_id=1537903257]
-layout_mode = 0
-offset_left = -1.0
-offset_top = 24.0
-offset_right = 17.999998
-offset_bottom = 36.34472
-rotation = 5.0265484
-focus_mode = 0
-theme_override_styles/normal = SubResource("StyleBoxFlat_ofj2r")
-
-[node name="Button3" type="Button" parent="." unique_id=535511706]
-layout_mode = 0
-offset_left = 17.0
-offset_top = 41.0
-offset_right = 36.0
-offset_bottom = 53.71587
-rotation = 3.7699113
-focus_mode = 0
-theme_override_styles/normal = SubResource("StyleBoxFlat_ofj2r")
-
-[node name="Button2" type="Button" parent="." unique_id=1255583660]
-layout_mode = 0
-offset_left = 39.0
-offset_top = 30.0
-offset_right = 58.0
-offset_bottom = 42.4121
-rotation = 2.5132742
-focus_mode = 0
-theme_override_styles/normal = SubResource("StyleBoxFlat_ofj2r")
-
-[node name="Button" type="Button" parent="." unique_id=2135567808]
-layout_mode = 0
-offset_left = 35.000004
-offset_top = 5.0
-offset_right = 54.000004
-offset_bottom = 17.646818
-rotation = 1.2566371
-focus_mode = 0
-theme_override_styles/normal = SubResource("StyleBoxFlat_ofj2r")
-
-[node name="Panel2" type="Panel" parent="." unique_id=1745018199]
-layout_mode = 0
-offset_left = 9.0
-offset_top = 9.0
-offset_right = 49.0
-offset_bottom = 49.0
-scale = Vector2(0.55, 0.55)
-theme_override_styles/panel = SubResource("StyleBoxFlat_tc2fa")
-
-[node name="ColorRect2" type="ColorRect" parent="." unique_id=547512886]
-layout_mode = 0
-offset_left = 20.0
-offset_top = 20.0
-offset_right = 21.0
-offset_bottom = 40.0
-color = Color(0.8627451, 0.8627451, 0.8627451, 1)
-
-[node name="ColorRect3" type="ColorRect" parent="." unique_id=1938828101]
-layout_mode = 0
-offset_left = 21.040813
-offset_top = 19.737545
-offset_right = 22.040813
-offset_bottom = 40.70945
-rotation = 1.2566371
-color = Color(0.8627451, 0.8627451, 0.8627451, 1)
-
-[node name="ColorRect4" type="ColorRect" parent="." unique_id=2147256269]
-layout_mode = 0
-offset_left = 21.0
-offset_top = 20.0
-offset_right = 22.0
-offset_bottom = 40.549255
-rotation = 2.5132742
-color = Color(0.8627451, 0.8627451, 0.8627451, 1)
-
-[node name="ColorRect5" type="ColorRect" parent="." unique_id=670144638]
-layout_mode = 0
-offset_left = 21.0
-offset_top = 21.000004
-offset_right = 22.0
-offset_bottom = 41.185867
-rotation = 3.7699113
-color = Color(0.8627451, 0.8627451, 0.8627451, 1)
-
-[node name="ColorRect6" type="ColorRect" parent="." unique_id=601590137]
-layout_mode = 0
-offset_left = 20.284412
-offset_top = 20.843214
-offset_right = 21.284412
-offset_bottom = 40.229145
-rotation = 5.0265484
-color = Color(0.8627451, 0.8627451, 0.8627451, 1)
-
-[node name="TextureRect" type="TextureRect" parent="." unique_id=1243182971]
-layout_mode = 0
-offset_left = 7.0
-offset_top = 29.0
+offset_top = 141.0
 offset_right = 14.0
-offset_bottom = 36.0
-mouse_filter = 2
-texture = ExtResource("1_kxccn")
-expand_mode = 1
-flip_h = true
+offset_bottom = 240.0
+rotation = 5.0265484
+color = Color(0.29411766, 0.29411766, 0.29411766, 1)
 
-[node name="TextureRect2" type="TextureRect" parent="." unique_id=2107157941]
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1998707512]
 layout_mode = 0
-offset_left = 26.0
-offset_top = 29.0
-offset_right = 33.0
-offset_bottom = 36.0
-mouse_filter = 2
-texture = ExtResource("1_kxccn")
-expand_mode = 1
-
-[node name="TextureRect3" type="TextureRect" parent="." unique_id=1520464535]
-layout_mode = 0
-offset_left = 2.0
-offset_top = 12.0
-offset_right = 9.0
-offset_bottom = 19.0
-mouse_filter = 2
-texture = ExtResource("2_1ye4y")
-expand_mode = 1
-
-[node name="TextureRect4" type="TextureRect" parent="." unique_id=1988977294]
-layout_mode = 0
-offset_left = 31.0
-offset_top = 12.0
-offset_right = 38.0
-offset_bottom = 19.0
+offset_left = 165.0
+offset_top = 309.0
+offset_right = 235.0
+offset_bottom = 379.0
 mouse_filter = 2
 texture = ExtResource("3_yo6ng")
 expand_mode = 1
 
-[node name="TextureRect5" type="TextureRect" parent="." unique_id=693187562]
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=1495288390]
 layout_mode = 0
-offset_left = 17.0
-offset_top = 2.0
-offset_right = 24.0
-offset_bottom = 9.0
+offset_left = 24.0
+offset_top = 209.0
+offset_right = 94.0
+offset_bottom = 279.0
+mouse_filter = 2
+texture = ExtResource("1_kxccn")
+expand_mode = 1
+
+[node name="TextureRect3" type="TextureRect" parent="." unique_id=1896357444]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 45.0
+offset_right = 142.0
+offset_bottom = 115.0
 mouse_filter = 2
 texture = ExtResource("4_fwubj")
+expand_mode = 1
+
+[node name="TextureRect4" type="TextureRect" parent="." unique_id=154193280]
+layout_mode = 0
+offset_left = 250.0
+offset_top = 44.0
+offset_right = 320.0
+offset_bottom = 114.0
+mouse_filter = 2
+texture = ExtResource("2_1ye4y")
+expand_mode = 1
+
+[node name="TextureRect5" type="TextureRect" parent="." unique_id=1967513120]
+layout_mode = 0
+offset_left = 298.0
+offset_top = 201.0
+offset_right = 380.0
+offset_bottom = 284.0
+mouse_filter = 2
+texture = ExtResource("9_b22uv")
 expand_mode = 1

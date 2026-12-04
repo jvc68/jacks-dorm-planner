@@ -4,11 +4,11 @@ extends Node3D
 @export var highlight_color: Color = Color(1.0, 0.89, 0.624)
 @export var highlight_strength: float = 0.5
 
-# Drag your Option Wheel Control scene into this slot
 @export var option_wheel_scene: PackedScene
 
 var original_materials: Dictionary = {}
 var is_hovered := false
+var is_selected := false
 var option_wheel: Control = null
 
 
@@ -45,12 +45,18 @@ func _process(_delta):
 	if result:
 		var collider = result.collider
 
-		# Check whether the hit object belongs to this scene
 		while collider:
 			if collider == self:
 				hovering = true
 				break
 			collider = collider.get_parent()
+
+	# Don't highlight if already selected
+	if is_selected:
+		if is_hovered:
+			is_hovered = false
+			remove_highlight()
+		return
 
 	if hovering != is_hovered:
 		is_hovered = hovering
@@ -64,23 +70,24 @@ func _process(_delta):
 func _input(event):
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-			if is_hovered:
+
+			if is_hovered and not is_selected:
+				is_selected = true
+				is_hovered = false
+				remove_highlight()
 				open_option_wheel()
-			# Only check if the option wheel exists
+
 			if option_wheel != null and is_instance_valid(option_wheel):
-
 				var mouse_pos = get_viewport().get_mouse_position()
-
 				var wheel_rect = option_wheel.get_global_rect()
 
-				# If clicked outside the wheel, remove ONLY the wheel
 				if not wheel_rect.has_point(mouse_pos):
+					deselect()
 					option_wheel.queue_free()
 					option_wheel = null
 
 
 func open_option_wheel():
-	# Don't create multiple option wheels
 	if option_wheel != null and is_instance_valid(option_wheel):
 		return
 
@@ -88,15 +95,11 @@ func open_option_wheel():
 		push_warning("Option Wheel scene has not been assigned!")
 		return
 
-	# Instance the Control scene
 	option_wheel = option_wheel_scene.instantiate()
 
-	# Add it to the UI layer
 	get_tree().root.add_child(option_wheel)
 
-	# Center the option wheel on the mouse
-	option_wheel.global_position = get_viewport().get_mouse_position() - Vector2(200,200)
-
+	option_wheel.global_position = get_viewport().get_mouse_position() - Vector2(200, 200)
 
 
 func highlight():
@@ -113,7 +116,7 @@ func highlight():
 
 		mat.albedo_color = original_color.lerp(
 			highlight_color,
-			0.5
+			highlight_strength
 		)
 
 		box.material = mat
@@ -122,3 +125,10 @@ func highlight():
 func remove_highlight():
 	for box in original_materials:
 		box.material = original_materials[box]
+
+
+# Call this when you want to allow the object to be selected again.
+func deselect():
+	is_selected = false
+	is_hovered = false
+	remove_highlight()

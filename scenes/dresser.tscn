@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bhctwcp4dm66d"]
 
 [ext_resource type="Script" uid="uid://c277kats84yt6" path="res://scripts/item_wheel.gd" id="1_n0pgm"]
+[ext_resource type="PackedScene" uid="uid://b8qkbgt24p244" path="res://scenes/option_wheel.tscn" id="2_kbjaj"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1lu8v"]
 albedo_color = Color(0.4238408, 0.26791936, 0.14032194, 1)
@@ -13,6 +14,7 @@ albedo_color = Color(0.5254902, 0.3372549, 0.1882353, 1)
 
 [node name="Node3D" type="Node3D" unique_id=110775060]
 script = ExtResource("1_n0pgm")
+option_wheel_scene = ExtResource("2_kbjaj")
 
 [node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=790303954]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.083465576, 0)
