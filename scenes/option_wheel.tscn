@@ -1,14 +1,17 @@
 [gd_scene format=3 uid="uid://b8qkbgt24p244"]
 
 [ext_resource type="Texture2D" uid="uid://bfohh6mis2r3h" path="res://assets/img/rotate.png" id="1_kxccn"]
+[ext_resource type="Script" uid="uid://b8t4aey7ts718" path="res://scripts/option_wheel/option_wheel.gd" id="1_rqygd"]
 [ext_resource type="Texture2D" uid="uid://cvicykoawvgv4" path="res://assets/img/button.png" id="1_rteyh"]
 [ext_resource type="Texture2D" uid="uid://5fsv5kptjuj2" path="res://assets/img/center.png" id="2_1ye4y"]
 [ext_resource type="Texture2D" uid="uid://bdu3fsmwvsw30" path="res://assets/img/clicked_button.png" id="2_avu3t"]
 [ext_resource type="Texture2D" uid="uid://b2iyt2x2cu32i" path="res://assets/img/hover_button.png" id="3_0wcij"]
 [ext_resource type="Texture2D" uid="uid://di7e4lrj0toxp" path="res://assets/img/trash.png" id="3_yo6ng"]
 [ext_resource type="Texture2D" uid="uid://dx8if68odwjod" path="res://assets/img/close.png" id="4_fwubj"]
-[ext_resource type="Script" uid="uid://ckbr5b0l04n0l" path="res://scripts/wheel_button.gd" id="4_rqygd"]
+[ext_resource type="Script" uid="uid://ckbr5b0l04n0l" path="res://scripts/option_wheel/wheel_button.gd" id="4_rqygd"]
+[ext_resource type="Texture2D" uid="uid://dq56xaxq06u6l" path="res://assets/img/movement_arrow.png" id="9_avu3t"]
 [ext_resource type="Texture2D" uid="uid://3rd28jfiw24g" path="res://assets/img/paint_bucket.png" id="9_b22uv"]
+[ext_resource type="Script" uid="uid://b0v8r1wgsy33p" path="res://scripts/option_wheel/option_close.gd" id="11_0wcij"]
 
 [node name="Control" type="Control" unique_id=827594840]
 layout_mode = 3
@@ -19,6 +22,7 @@ offset_right = -1400.0
 offset_bottom = -800.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_rqygd")
 
 [node name="TextureButton" type="TextureButton" parent="." unique_id=1661900134]
 layout_mode = 0
@@ -31,6 +35,9 @@ texture_normal = ExtResource("1_rteyh")
 texture_pressed = ExtResource("2_avu3t")
 texture_hover = ExtResource("3_0wcij")
 script = ExtResource("4_rqygd")
+hover_text = "Delete"
+hover_delay = 0.25
+tooltip_offset = Vector2(15, -15)
 
 [node name="TextureButton2" type="TextureButton" parent="." unique_id=1548789536]
 layout_mode = 0
@@ -44,6 +51,9 @@ texture_normal = ExtResource("1_rteyh")
 texture_pressed = ExtResource("2_avu3t")
 texture_hover = ExtResource("3_0wcij")
 script = ExtResource("4_rqygd")
+hover_text = "Rotate"
+hover_delay = 0.25
+tooltip_offset = Vector2(15, -15)
 
 [node name="TextureButton3" type="TextureButton" parent="." unique_id=1584869929]
 layout_mode = 0
@@ -57,6 +67,9 @@ texture_normal = ExtResource("1_rteyh")
 texture_pressed = ExtResource("2_avu3t")
 texture_hover = ExtResource("3_0wcij")
 script = ExtResource("4_rqygd")
+hover_text = "Move"
+hover_delay = 0.25
+tooltip_offset = Vector2(15, -15)
 
 [node name="TextureButton4" type="TextureButton" parent="." unique_id=1814975275]
 layout_mode = 0
@@ -70,6 +83,9 @@ texture_normal = ExtResource("1_rteyh")
 texture_pressed = ExtResource("2_avu3t")
 texture_hover = ExtResource("3_0wcij")
 script = ExtResource("4_rqygd")
+hover_text = "Center in Room"
+hover_delay = 0.25
+tooltip_offset = Vector2(15, -15)
 
 [node name="TextureButton5" type="TextureButton" parent="." unique_id=245327232]
 layout_mode = 0
@@ -83,6 +99,9 @@ texture_normal = ExtResource("1_rteyh")
 texture_pressed = ExtResource("2_avu3t")
 texture_hover = ExtResource("3_0wcij")
 script = ExtResource("4_rqygd")
+hover_text = "Color"
+hover_delay = 0.25
+tooltip_offset = Vector2(15, -15)
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1589783304]
 layout_mode = 0
@@ -148,16 +167,6 @@ mouse_filter = 2
 texture = ExtResource("1_kxccn")
 expand_mode = 1
 
-[node name="TextureRect3" type="TextureRect" parent="." unique_id=1896357444]
-layout_mode = 0
-offset_left = 72.0
-offset_top = 45.0
-offset_right = 142.0
-offset_bottom = 115.0
-mouse_filter = 2
-texture = ExtResource("4_fwubj")
-expand_mode = 1
-
 [node name="TextureRect4" type="TextureRect" parent="." unique_id=154193280]
 layout_mode = 0
 offset_left = 250.0
@@ -177,3 +186,34 @@ offset_bottom = 284.0
 mouse_filter = 2
 texture = ExtResource("9_b22uv")
 expand_mode = 1
+
+[node name="TextureRect6" type="TextureRect" parent="." unique_id=295233093]
+layout_mode = 0
+offset_left = 70.0
+offset_top = 42.0
+offset_right = 150.0
+offset_bottom = 122.0
+mouse_filter = 2
+texture = ExtResource("9_avu3t")
+expand_mode = 1
+
+[node name="TextureButton6" type="TextureButton" parent="." unique_id=463644749]
+layout_mode = 0
+offset_left = 350.0
+offset_right = 400.0
+offset_bottom = 50.0
+texture_normal = ExtResource("4_fwubj")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("11_0wcij")
+
+[connection signal="mouse_entered" from="TextureButton" to="TextureButton" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="TextureButton" to="TextureButton" method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="TextureButton2" to="TextureButton2" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="TextureButton2" to="TextureButton2" method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="TextureButton3" to="TextureButton3" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="TextureButton3" to="TextureButton3" method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="TextureButton4" to="TextureButton4" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="TextureButton4" to="TextureButton4" method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="TextureButton5" to="TextureButton5" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="TextureButton5" to="TextureButton5" method="_on_mouse_exited"]

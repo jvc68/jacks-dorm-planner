@@ -1,4 +1,3 @@
-
 extends Node3D
 
 @export var highlight_color: Color = Color(1.0, 0.89, 0.624)
@@ -9,21 +8,29 @@ extends Node3D
 var original_materials: Dictionary = {}
 var is_hovered := false
 var is_selected := false
-var option_wheel: Control = null
+var my_control
 
 
 func _ready():
 	save_original_materials()
+	my_control = get_tree().root.find_child("CamNotif", true, false)
 
 
 func save_original_materials(node: Node = self):
 	for child in node.get_children():
 		if child is CSGBox3D:
 			original_materials[child] = child.material
+
 		save_original_materials(child)
 
 
 func _process(_delta):
+	if is_selected:
+		return
+	if my_control.visible:
+		deselect()
+		return
+
 	var camera = get_viewport().get_camera_3d()
 
 	if camera == null:
@@ -49,14 +56,8 @@ func _process(_delta):
 			if collider == self:
 				hovering = true
 				break
-			collider = collider.get_parent()
 
-	# Don't highlight if already selected
-	if is_selected:
-		if is_hovered:
-			is_hovered = false
-			remove_highlight()
-		return
+			collider = collider.get_parent()
 
 	if hovering != is_hovered:
 		is_hovered = hovering
@@ -70,36 +71,38 @@ func _process(_delta):
 func _input(event):
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-
 			if is_hovered and not is_selected:
-				is_selected = true
-				is_hovered = false
-				remove_highlight()
 				open_option_wheel()
-
-			if option_wheel != null and is_instance_valid(option_wheel):
-				var mouse_pos = get_viewport().get_mouse_position()
-				var wheel_rect = option_wheel.get_global_rect()
-
-				if not wheel_rect.has_point(mouse_pos):
-					deselect()
-					option_wheel.queue_free()
-					option_wheel = null
 
 
 func open_option_wheel():
-	if option_wheel != null and is_instance_valid(option_wheel):
+	if is_selected:
 		return
 
 	if option_wheel_scene == null:
 		push_warning("Option Wheel scene has not been assigned!")
 		return
 
-	option_wheel = option_wheel_scene.instantiate()
+	is_selected = true
+	is_hovered = false
+	remove_highlight()
 
-	get_tree().root.add_child(option_wheel)
+	var wheel = option_wheel_scene.instantiate()
 
-	option_wheel.global_position = get_viewport().get_mouse_position() - Vector2(200, 200)
+	# Add the wheel to the UI layer.
+	get_tree().root.add_child(wheel)
+
+	# Position the wheel at the mouse.
+	wheel.position = get_viewport().get_mouse_position()
+
+	# Tell the wheel which object opened it.
+	wheel.set_selected_object(self)
+
+
+func deselect():
+	is_selected = false
+	is_hovered = false
+	remove_highlight()
 
 
 func highlight():
@@ -124,11 +127,5 @@ func highlight():
 
 func remove_highlight():
 	for box in original_materials:
-		box.material = original_materials[box]
-
-
-# Call this when you want to allow the object to be selected again.
-func deselect():
-	is_selected = false
-	is_hovered = false
-	remove_highlight()
+		if is_instance_valid(box):
+			box.material = original_materials[box]

@@ -6,7 +6,7 @@
 [ext_resource type="Script" uid="uid://lkj0gx1f2ebi" path="res://scripts/free_camera.gd" id="3_tbgi4"]
 [ext_resource type="Environment" uid="uid://dodb15h6v0udy" path="res://assets/globalEnvironment.tres" id="5_tbgi4"]
 [ext_resource type="Material" uid="uid://c8kaxq0gakere" path="res://assets/infiniteGridMaterial.tres" id="6_tefeu"]
-[ext_resource type="Script" uid="uid://ci27qunxgarnn" path="res://locked_camera.gd" id="7_o6xl0"]
+[ext_resource type="Script" uid="uid://ci27qunxgarnn" path="res://scripts/locked_camera.gd" id="7_o6xl0"]
 [ext_resource type="PackedScene" uid="uid://bhctwcp4dm66d" path="res://scenes/dresser.tscn" id="8_tipki"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_tbgi4"]
