@@ -119,6 +119,42 @@ mouse_filter = 2
 metadata/_edit_horizontal_guides_ = [25.0, 1175.0]
 metadata/_edit_vertical_guides_ = [25.0, 1775.0]
 
+[node name="topBar" type="Control" parent="." unique_id=1882378649]
+layout_mode = 1
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="save" type="Button" parent="topBar" unique_id=1227945595]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = -0.0016666667
+anchor_bottom = -0.0016666667
+offset_left = -2.0
+offset_right = 124.0
+focus_mode = 0
+theme = ExtResource("2_75u2n")
+text = "Save"
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+metadata/_edit_use_anchors_ = true
+
+[node name="edit" type="Button" parent="topBar" unique_id=316008742]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = -0.0016666667
+anchor_bottom = -0.0016666667
+offset_left = 122.0
+offset_right = 246.0
+focus_mode = 0
+theme = ExtResource("2_75u2n")
+text = "Edit"
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+metadata/_edit_use_anchors_ = true
+
 [node name="leftBar" type="Control" parent="." unique_id=1714272301]
 top_level = true
 z_index = -1
