@@ -93,7 +93,7 @@ func open_option_wheel():
 	get_tree().root.add_child(wheel)
 
 	# Position the wheel at the mouse.
-	wheel.position = get_viewport().get_mouse_position() - Vector2(-20, 20)
+	wheel.position = get_viewport().get_mouse_position() - Vector2(200, 200)
 
 	# Tell the wheel which object opened it.
 	wheel.set_selected_object(self)
