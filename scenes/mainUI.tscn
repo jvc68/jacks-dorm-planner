@@ -304,14 +304,16 @@ metadata/_edit_use_anchors_ = true
 
 [node name="CameraControlUi" parent="." unique_id=64653746 instance=ExtResource("3_8lirb")]
 layout_mode = 1
-anchor_left = 0.97444445
-anchor_top = 0.92083335
-anchor_right = 0.97444445
-anchor_bottom = 0.92083335
+offset_left = -99.0
+offset_top = -215.0
+offset_right = -7.0
+offset_bottom = -7.0
 
 [node name="FurniturePanels" parent="." unique_id=757081274 instance=ExtResource("7_pfenr")]
 z_index = 10
 layout_mode = 1
+offset_left = -544.00024
+offset_right = -1696.0002
 
 [node name="return" type="Button" parent="." unique_id=1136071615]
 layout_mode = 0
@@ -341,8 +343,10 @@ anchor_left = -0.16777778
 anchor_top = 0.26166666
 anchor_right = -0.07561198
 anchor_bottom = 0.3302772
-offset_left = 2086.0
-offset_right = 2086.0
+offset_left = 1977.28
+offset_top = 144.44
+offset_right = 1977.28
+offset_bottom = 144.44
 script = ExtResource("10_ui567")
 anim_player = NodePath("../AnimationPlayer")
 
