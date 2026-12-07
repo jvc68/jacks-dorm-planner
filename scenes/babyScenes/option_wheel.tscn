@@ -217,3 +217,4 @@ script = ExtResource("11_0wcij")
 [connection signal="mouse_exited" from="TextureButton4" to="TextureButton4" method="_on_mouse_exited"]
 [connection signal="mouse_entered" from="TextureButton5" to="TextureButton5" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="TextureButton5" to="TextureButton5" method="_on_mouse_exited"]
+[connection signal="pressed" from="TextureButton5" to="." method="_on_texture_button_5_pressed"]

@@ -1,4 +1,3 @@
-
 extends Control
 
 var selected_object: Node3D = null
@@ -36,7 +35,6 @@ func keep_on_screen():
 func _input(event):
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-
 			var mouse_pos = get_viewport().get_mouse_position()
 			var wheel_rect = get_global_rect()
 
@@ -50,3 +48,7 @@ func close_wheel():
 		selected_object.deselect()
 
 	queue_free()
+
+
+func _on_texture_button_5_pressed() -> void:
+	GlobalSignals.updateColorPanel.emit(0)

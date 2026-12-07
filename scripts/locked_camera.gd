@@ -1,6 +1,6 @@
 extends CharacterBody3D
 
-@export var move_speed: float = 10.0
+@export var move_speed: float = 13.0
 @export var mouse_sensitivity: float = 0.003
 @export var camNotsif: Label
 
@@ -98,11 +98,11 @@ func _physics_process(delta):
 func zoomingCamera(modifier):
 	match modifier:
 		"+":
-			if camera.fov >= 55:
-				camera.fov -= 10
+			if camera.size >= 15:
+				camera.size -= 5
 		"-":
-			if camera.fov <= 95:
-				camera.fov += 10
+			if camera.size <= 30:
+				camera.size += 5
 
 func setGlobalPos(pos):
 	global_position = pos

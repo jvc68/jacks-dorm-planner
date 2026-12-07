@@ -7,7 +7,7 @@
 [ext_resource type="Environment" uid="uid://dodb15h6v0udy" path="res://assets/globalEnvironment.tres" id="5_tbgi4"]
 [ext_resource type="Material" uid="uid://c8kaxq0gakere" path="res://assets/infiniteGridMaterial.tres" id="6_tefeu"]
 [ext_resource type="Script" uid="uid://ci27qunxgarnn" path="res://scripts/locked_camera.gd" id="7_o6xl0"]
-[ext_resource type="PackedScene" uid="uid://bhctwcp4dm66d" path="res://scenes/dresser.tscn" id="8_tipki"]
+[ext_resource type="PackedScene" uid="uid://bhctwcp4dm66d" path="res://scenes/babyScenes/dresser.tscn" id="8_tipki"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_tbgi4"]
 size = Vector2(3, 3)
@@ -63,6 +63,7 @@ projection = 1
 size = 13.0
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="FreeCamera2/Camera3D2" unique_id=1410696874]
+transform = Transform3D(17.648535, 0, 0, 0, 17.299164, 0, 0, 0, 1, 0, 0, -0.56115913)
 material_override = ExtResource("6_tefeu")
 mesh = SubResource("QuadMesh_tbgi4")
 

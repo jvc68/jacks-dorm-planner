@@ -1,0 +1,235 @@
+[gd_scene format=3 uid="uid://dpihocwcr56rm"]
+
+[ext_resource type="Theme" uid="uid://bb8671whacxvp" path="res://assets/baseTheme.tres" id="1_h3oka"]
+[ext_resource type="Texture2D" uid="uid://cah81l2mgqpof" path="res://assets/img/bed.png" id="2_1j3wl"]
+[ext_resource type="Texture2D" uid="uid://bfil5ct7xhcua" path="res://assets/img/colorpicker1.png" id="3_xcjp3"]
+[ext_resource type="Texture2D" uid="uid://dx8if68odwjod" path="res://assets/img/close.png" id="4_xcjp3"]
+[ext_resource type="Script" uid="uid://cce44vs8wclom" path="res://scripts/exitButtonOnColorPanel.gd" id="5_xcjp3"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h3oka"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(1, 1, 1, 1)
+border_width_bottom = 5
+border_color = Color(0.1975386, 0.1975386, 0.1975386, 1)
+corner_radius_bottom_left = 20
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ijewn"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(1, 0, 0, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0kelg"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0, 0, 1, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0ihmq"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0, 1, 0, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j5b64"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(1, 1, 0, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uxl62"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(1, 1, 1, 1)
+border_width_bottom = 5
+border_color = Color(0.1975386, 0.1975386, 0.1975386, 1)
+corner_radius_top_left = 20
+corner_radius_bottom_left = 20
+corner_detail = 5
+
+[node name="PaintSection" type="Control" unique_id=1471886488]
+layout_mode = 3
+anchor_right = 0.0921658
+anchor_bottom = 0.068610586
+metadata/_edit_use_anchors_ = true
+metadata/_edit_horizontal_guides_ = [314.0, 896.0]
+metadata/_edit_vertical_guides_ = [15.0, 416.0]
+
+[node name="objectColors" type="Control" parent="." unique_id=555581911]
+anchors_preset = 0
+offset_left = 17.0
+offset_top = 294.0
+offset_right = 57.0
+offset_bottom = 334.0
+theme = ExtResource("1_h3oka")
+
+[node name="bg" type="Panel" parent="objectColors" unique_id=961376963]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.85
+anchor_top = -7.825
+anchor_right = 0.225
+anchor_bottom = -10.175
+offset_left = 34.0
+offset_top = 313.0
+offset_right = 389.0
+offset_bottom = 657.0
+theme = ExtResource("1_h3oka")
+theme_override_styles/panel = SubResource("StyleBoxFlat_h3oka")
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="objectColors" unique_id=1624106672]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 49.175
+anchor_top = -0.075
+anchor_right = 53.275
+anchor_bottom = 3.675
+offset_left = -1946.0
+offset_top = 43.0
+offset_right = -1946.0
+offset_bottom = 43.0
+texture = ExtResource("2_1j3wl")
+expand_mode = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="GridContainer" type="GridContainer" parent="objectColors/TextureRect" unique_id=928912126]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.1097561
+anchor_top = -0.03333346
+anchor_right = 2.0633976
+anchor_bottom = 1.1456144
+offset_right = 6.602783
+theme_override_constants/h_separation = 11
+theme_override_constants/v_separation = 10
+columns = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="col1" type="Panel" parent="objectColors/TextureRect/GridContainer" unique_id=1315020135]
+custom_minimum_size = Vector2(50, 25)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ijewn")
+
+[node name="Label" type="Label" parent="objectColors/TextureRect/GridContainer" unique_id=305935089]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 25
+text = "Aspect 1"
+
+[node name="col2" type="Panel" parent="objectColors/TextureRect/GridContainer" unique_id=1856819594]
+custom_minimum_size = Vector2(50, 25)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0kelg")
+
+[node name="Label2" type="Label" parent="objectColors/TextureRect/GridContainer" unique_id=1060003370]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 25
+text = "Aspect 2"
+
+[node name="col3" type="Panel" parent="objectColors/TextureRect/GridContainer" unique_id=353236097]
+custom_minimum_size = Vector2(50, 25)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0ihmq")
+
+[node name="Label3" type="Label" parent="objectColors/TextureRect/GridContainer" unique_id=9118314]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 25
+text = "Aspect 3"
+
+[node name="col4" type="Panel" parent="objectColors/TextureRect/GridContainer" unique_id=2000401540]
+custom_minimum_size = Vector2(50, 25)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_j5b64")
+
+[node name="Label4" type="Label" parent="objectColors/TextureRect/GridContainer" unique_id=291646058]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 25
+text = "Aspect 4"
+
+[node name="ColorSelector" type="Control" parent="." unique_id=194748946]
+layout_mode = 1
+anchor_left = 0.115207374
+anchor_top = -0.7375643
+anchor_right = 0.20737328
+anchor_bottom = -0.6689537
+offset_left = -3.1127243
+offset_top = 60.725666
+offset_right = 33.200638
+offset_bottom = 97.98128
+theme = ExtResource("1_h3oka")
+
+[node name="Panel" type="Panel" parent="ColorSelector" unique_id=900291468]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 2.2575114
+anchor_right = 10.0
+anchor_bottom = 7.325006
+offset_left = -116.495575
+offset_right = -117.0354
+offset_bottom = -0.27578735
+theme = ExtResource("1_h3oka")
+theme_override_styles/panel = SubResource("StyleBoxFlat_uxl62")
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="ColorSelector" unique_id=445582907]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.4746879
+anchor_top = -0.8571799
+anchor_right = 10.824687
+anchor_bottom = 6.692826
+offset_left = -68.495575
+offset_top = 15.776888
+offset_right = -68.495605
+offset_bottom = 15.776886
+texture = ExtResource("3_xcjp3")
+expand_mode = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureButton6" type="TextureButton" parent="." unique_id=998496805]
+layout_mode = 0
+offset_left = 362.0
+offset_top = 3.0
+offset_right = 412.0
+offset_bottom = 53.0
+focus_mode = 0
+texture_normal = ExtResource("4_xcjp3")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("5_xcjp3")
+
+[connection signal="pressed" from="TextureButton6" to="TextureButton6" method="_on_pressed"]

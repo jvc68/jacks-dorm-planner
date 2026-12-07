@@ -3,11 +3,13 @@
 [ext_resource type="Theme" uid="uid://bb8671whacxvp" path="res://assets/baseTheme.tres" id="2_75u2n"]
 [ext_resource type="PackedScene" uid="uid://8cdygloi8yvw" path="res://scenes/babyScenes/cameraControlUI.tscn" id="3_8lirb"]
 [ext_resource type="Script" uid="uid://b6f5flml7rlp6" path="res://scripts/view_toggle.gd" id="3_jviy6"]
-[ext_resource type="Script" uid="uid://bcj0i4ofoxucp" path="res://scenes/furnish.gd" id="3_pfenr"]
+[ext_resource type="Script" uid="uid://bcj0i4ofoxucp" path="res://scripts/furnish.gd" id="3_pfenr"]
 [ext_resource type="Texture2D" uid="uid://bknnx4pg0xpve" path="res://assets/img/house.png" id="3_sykos"]
 [ext_resource type="Texture2D" uid="uid://g1spmuaqirln" path="res://assets/img/ruler.png" id="4_ag7bs"]
-[ext_resource type="PackedScene" uid="uid://d1p0bltdafkw4" path="res://scenes/furniture_panels.tscn" id="7_pfenr"]
+[ext_resource type="PackedScene" uid="uid://d1p0bltdafkw4" path="res://scenes/babyScenes/furniture_panels.tscn" id="7_pfenr"]
 [ext_resource type="Script" uid="uid://1uy7oijvvhde" path="res://scripts/return.gd" id="8_ffdxr"]
+[ext_resource type="PackedScene" uid="uid://dpihocwcr56rm" path="res://scenes/babyScenes/paint_section.tscn" id="9_gpre3"]
+[ext_resource type="Script" uid="uid://da5788chlu7dv" path="res://scripts/paint_section.gd" id="10_ui567"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pfenr"]
 content_margin_left = 4.0
@@ -107,6 +109,43 @@ border_color = Color(0, 0, 0, 1)
 corner_radius_top_left = 25
 corner_radius_bottom_right = 25
 corner_detail = 5
+
+[sub_resource type="Animation" id="Animation_ui567"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PaintSection:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1784, 314)]
+}
+
+[sub_resource type="Animation" id="Animation_gpre3"]
+resource_name = "colorSideIn"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PaintSection:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(3.138338, 1),
+"update": 0,
+"values": [Vector2(1784, 314), Vector2(1385, 314)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ui567"]
+_data = {
+&"RESET": SubResource("Animation_ui567"),
+&"colorSideIn": SubResource("Animation_gpre3")
+}
 
 [node name="MainUI" type="Control" unique_id=931437319]
 layout_mode = 3
@@ -292,6 +331,20 @@ offset_right = 164.0
 offset_bottom = 65.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "Return"
+
+[node name="PaintSection" parent="." unique_id=1471886488 node_paths=PackedStringArray("anim_player") instance=ExtResource("9_gpre3")]
+layout_mode = 1
+anchor_left = -0.16777778
+anchor_top = 0.26166666
+anchor_right = -0.07561198
+anchor_bottom = 0.3302772
+offset_left = 2086.0
+offset_right = 2086.0
+script = ExtResource("10_ui567")
+anim_player = NodePath("../AnimationPlayer")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1129152778]
+libraries/ = SubResource("AnimationLibrary_ui567")
 
 [connection signal="pressed" from="leftBar/furnish" to="leftBar/furnish" method="_on_pressed"]
 [connection signal="pressed" from="return" to="return" method="_on_button_pressed"]

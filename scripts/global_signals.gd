@@ -9,6 +9,9 @@ signal moveCam(pos)
 @warning_ignore("unused_signal")
 signal updateFurnishPanel(state)
 
+@warning_ignore("unused_signal")
+signal updateColorPanel(state)
+
 signal hideUI()
 
 

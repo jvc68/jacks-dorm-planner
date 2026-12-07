@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode blend_mix,depth_draw_opaque, unshaded;
+render_mode blend_mix, depth_draw_opaque, unshaded;
 
 uniform vec4 gridColor: source_color;
 uniform vec4 checkerColor: source_color;
@@ -12,7 +12,6 @@ uniform float minorLineThickness = 1.0;
 uniform float minorLineAlpha: hint_range(0.0, 1.0) = .3;
 uniform vec3 centerOffset = vec3(0.0, 0.0, 0.0);
 
-// calculate line mask, usning a bit of fwidth() magic to make line width not affected by perspective
 float grid(vec2 pos, float unit, float thickness){
 	vec2 threshold = fwidth(pos) * thickness * .5 / unit;
 	vec2 posWrapped = pos / unit;
@@ -20,7 +19,6 @@ float grid(vec2 pos, float unit, float thickness){
 	return max(line.x, line.y);
 }
 
-// calculate checkerboard mask
 float checker(vec2 pos, float unit){
 	float square1 = step(.5, fract(pos.x / unit *.5));
 	float square2 = step(.5, fract(pos.y / unit *.5));
@@ -28,41 +26,59 @@ float checker(vec2 pos, float unit){
 }
 
 void fragment() {
-	// ray from camera to fragemnt in wrold space
-	vec3 rayWorld = normalize(mat3(INV_VIEW_MATRIX) * VIEW) ;
+	// Fragment position in world space (the mesh sitting in front of the camera)
+	vec3 fragWorld = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	
-	// calculate fragment position in world space
+	// Detect orthogonal projection (PROJECTION_MATRIX[3][3] is 1.0 in ortho, 0.0 in perspective)
+	bool is_ortho = PROJECTION_MATRIX[3][3] > 0.5;
+	
+	// In ortho: ray starts at the pixel on the quad and shoots straight along camera -Z
+	// In perspective: ray starts at camera position and shoots through the pixel
+	vec3 rayOrigin = is_ortho ? fragWorld : CAMERA_POSITION_WORLD;
+	vec3 rayWorld = is_ortho ? -normalize(INV_VIEW_MATRIX[2].xyz) : normalize(fragWorld - CAMERA_POSITION_WORLD);
+	
+	// Calculate intersection with the horizontal plane at centerOffset.y
+	// (Note: changed sign convention to standard forward ray t > 0)
+	float denom = rayWorld.y;
+	if (abs(denom) < 0.0001) {
+		discard;
+	}
+	
+	float t = (centerOffset.y - rayOrigin.y) / denom;
+	
+	// Eliminate grid behind the camera / above the horizon
+	if (t <= 0.0) {
+		discard;
+	}
+	
 	vec3 posWorld;
-	float t = -(CAMERA_POSITION_WORLD.y - centerOffset.y) / (rayWorld.y );
-	posWorld.y = -centerOffset.y;
-	posWorld.xz = CAMERA_POSITION_WORLD.xz + t * rayWorld.xz + centerOffset.xz;
+	posWorld.y = centerOffset.y;
+	posWorld.xz = rayOrigin.xz + t * rayWorld.xz;
 	
-	// calculate planar distance from camera to fragment (used for fading) 
-	float distPlanar = distance(posWorld.xz, centerOffset.xz);
+	// Calculate planar distance from centerOffset (note: subtracted centerOffset.xz for grid alignment)
+	vec2 gridPos = posWorld.xz - centerOffset.xz;
+	float distPlanar = length(gridPos);
 	
-	// grid
-	float line = grid(posWorld.xz, unitSize, majorLineThickness);
-	line += grid(posWorld.xz, unitSize / float(subdivisions), minorLineThickness) * minorLineAlpha;
+	// Grid
+	float line = grid(gridPos, unitSize, majorLineThickness);
+	line += grid(gridPos, unitSize / float(subdivisions), minorLineThickness) * minorLineAlpha;
 	line = clamp(line, 0.0, 1.0);
 
-	// checkerboard
-	float chec = checker(posWorld.xz, unitSize);
+	// Checkerboard
+	float chec = checker(gridPos, unitSize);
 	
-	// distance fade factor
+	// Distance fade factor
 	float fadeFactor = 1.0 - clamp((distPlanar - fadeStart) / (fadeEnd - fadeStart), 0.0, 1.0);
 	
-	// write ground plane depth into z buffer
-	vec4 pp = (PROJECTION_MATRIX * (VIEW_MATRIX * vec4(posWorld, 1.0)));
+	// Write ground plane depth into z buffer
+	vec4 pp = PROJECTION_MATRIX * VIEW_MATRIX * vec4(posWorld, 1.0);
 	DEPTH = pp.z / pp.w;
 	
-	// final alpha
+	// Final alpha
 	float alphaGrid = line * gridColor.a;
 	float alphaChec = chec * checkerColor.a;
 	ALPHA = clamp(alphaGrid + alphaChec, 0.0, 1.0) * fadeFactor;
-	// eliminate grid above the horizon
-	ALPHA *= step(t, 0.0);
 
-	// final color (premultiplied alpha blend)
+	// Final color (premultiplied alpha blend)
 	ALBEDO = (checkerColor.rgb * alphaChec) * (1.0 - alphaGrid) + (gridColor.rgb * alphaGrid);
-	
 }

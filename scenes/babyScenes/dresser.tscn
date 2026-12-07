@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bhctwcp4dm66d"]
 
 [ext_resource type="Script" uid="uid://c277kats84yt6" path="res://scripts/option_wheel/item_wheel.gd" id="1_n0pgm"]
-[ext_resource type="PackedScene" uid="uid://b8qkbgt24p244" path="res://scenes/option_wheel.tscn" id="2_kbjaj"]
+[ext_resource type="PackedScene" uid="uid://b8qkbgt24p244" path="res://scenes/babyScenes/option_wheel.tscn" id="2_kbjaj"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1lu8v"]
 albedo_color = Color(0.4238408, 0.26791936, 0.14032194, 1)

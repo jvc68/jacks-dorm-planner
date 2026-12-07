@@ -16,6 +16,10 @@ func toggle_camera() -> void:
 	if not cam_1 or not cam_2:
 		return
 	if cam_1.current:
+		cam_2.show()
 		cam_2.make_current()
+		cam_1.hide()
 	else:
+		cam_1.show()
 		cam_1.make_current()
+		cam_2.hide()

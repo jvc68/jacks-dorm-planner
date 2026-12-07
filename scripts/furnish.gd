@@ -13,6 +13,7 @@ func _process(_delta: float) -> void:
 	else:
 		disabled = false
 
+	
 func hideUI():
 	if state != 1:
 		furnishPanels.handleAnimations(3)
