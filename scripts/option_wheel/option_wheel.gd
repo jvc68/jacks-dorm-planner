@@ -6,6 +6,7 @@ var selected_object: Node3D = null
 func _ready():
 	# Make sure the wheel appears above the game.
 	z_index = 100
+	$rotatingArrow.hide()
 
 	# Optional: Keep the wheel within the screen.
 	await get_tree().process_frame
@@ -52,3 +53,7 @@ func close_wheel():
 
 func _on_texture_button_5_pressed() -> void:
 	GlobalSignals.updateColorPanel.emit(0)
+
+
+func _on_texture_button_2_pressed() -> void:
+	$rotatingArrow.show()

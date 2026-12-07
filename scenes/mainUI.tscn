@@ -114,7 +114,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-metadata/_edit_horizontal_guides_ = [25.0, 1175.0]
+metadata/_edit_horizontal_guides_ = [25.0, 1175.0, 313.0]
 metadata/_edit_vertical_guides_ = [25.0, 1775.0]
 
 [node name="topBar" type="Control" parent="." unique_id=1882378649]
@@ -339,14 +339,13 @@ text = "Return"
 
 [node name="PaintSection" parent="." unique_id=1471886488 node_paths=PackedStringArray("anim_player") instance=ExtResource("9_gpre3")]
 layout_mode = 1
-anchor_left = -0.16777778
-anchor_top = 0.26166666
-anchor_right = -0.07561198
-anchor_bottom = 0.3302772
-offset_left = 1977.28
-offset_top = 144.44
-offset_right = 1977.28
-offset_bottom = 144.44
+anchor_left = 0.9911111
+anchor_top = 0.26083332
+anchor_right = 1.0832769
+anchor_bottom = 0.32944387
+offset_top = 1.0
+offset_right = 0.00012207031
+offset_bottom = 1.0
 script = ExtResource("10_ui567")
 anim_player = NodePath("../AnimationPlayer")
 
