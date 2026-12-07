@@ -6,9 +6,9 @@
 render_priority = 0
 shader = ExtResource("1_1ge4w")
 shader_parameter/gridColor = Color(0, 0, 0, 1)
-shader_parameter/checkerColor = Color(1, 1, 1, 1)
-shader_parameter/fadeStart = 0.0
-shader_parameter/fadeEnd = 50.0
+shader_parameter/checkerColor = Color(0.8642649, 0.8588888, 0.88271517, 1)
+shader_parameter/fadeStart = 30.0
+shader_parameter/fadeEnd = 100.0
 shader_parameter/unitSize = 2.0
 shader_parameter/subdivisions = 1
 shader_parameter/majorLineThickness = 1.0

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://d1p0bltdafkw4"]
 
 [ext_resource type="Script" uid="uid://dmatv168n1gyv" path="res://scripts/furniture_panels.gd" id="1_3a1vi"]
-[ext_resource type="Theme" uid="uid://bb8671whacxvp" path="res://assets/baseTheme.tres" id="2_8152n"]
+[ext_resource type="Theme" uid="uid://bb8671whacxvp" path="res://assets/themes/baseTheme.tres" id="2_8152n"]
 [ext_resource type="StyleBox" uid="uid://km5fynrmnh3q" path="res://assets/lineEditTheme.tres" id="3_uxl62"]
 [ext_resource type="Texture2D" uid="uid://bknnx4pg0xpve" path="res://assets/img/house.png" id="4_ijewn"]
 [ext_resource type="PackedScene" uid="uid://be4fiw0wdbvd5" path="res://scenes/babyScenes/assetSquare.tscn" id="5_0kelg"]

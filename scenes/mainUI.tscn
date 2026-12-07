@@ -1,69 +1,28 @@
 [gd_scene format=3 uid="uid://bxwyxpubw8kdd"]
 
-[ext_resource type="Theme" uid="uid://bb8671whacxvp" path="res://assets/baseTheme.tres" id="2_75u2n"]
+[ext_resource type="Theme" uid="uid://bb8671whacxvp" path="res://assets/themes/baseTheme.tres" id="2_75u2n"]
+[ext_resource type="Theme" uid="uid://duosk3kllmmyv" path="res://assets/themes/leftBar.tres" id="2_uvmgo"]
 [ext_resource type="PackedScene" uid="uid://8cdygloi8yvw" path="res://scenes/babyScenes/cameraControlUI.tscn" id="3_8lirb"]
 [ext_resource type="Script" uid="uid://b6f5flml7rlp6" path="res://scripts/view_toggle.gd" id="3_jviy6"]
 [ext_resource type="Script" uid="uid://bcj0i4ofoxucp" path="res://scripts/furnish.gd" id="3_pfenr"]
 [ext_resource type="Texture2D" uid="uid://bknnx4pg0xpve" path="res://assets/img/house.png" id="3_sykos"]
 [ext_resource type="Texture2D" uid="uid://g1spmuaqirln" path="res://assets/img/ruler.png" id="4_ag7bs"]
+[ext_resource type="Texture2D" uid="uid://d32bghfiaxa26" path="res://assets/img/camera.png" id="5_c4s3y"]
 [ext_resource type="PackedScene" uid="uid://d1p0bltdafkw4" path="res://scenes/babyScenes/furniture_panels.tscn" id="7_pfenr"]
 [ext_resource type="Script" uid="uid://1uy7oijvvhde" path="res://scripts/return.gd" id="8_ffdxr"]
 [ext_resource type="PackedScene" uid="uid://dpihocwcr56rm" path="res://scenes/babyScenes/paint_section.tscn" id="9_gpre3"]
 [ext_resource type="Script" uid="uid://da5788chlu7dv" path="res://scripts/paint_section.gd" id="10_ui567"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pfenr"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
-bg_color = Color(18.892157, 18.892157, 18.892157, 1)
-border_color = Color(0, 0, 0, 1)
-corner_radius_top_left = 20
-corner_detail = 5
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ffdxr"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
-border_color = Color(0, 0, 0, 1)
-corner_radius_top_left = 20
-corner_detail = 5
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gpre3"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
-bg_color = Color(0.78431374, 0.78431374, 0.78431374, 1)
-border_color = Color(0, 0, 0, 1)
-corner_radius_top_left = 20
-corner_detail = 5
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8lirb"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4ou8l"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
 bg_color = Color(1, 1, 1, 1)
-border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
 corner_radius_bottom_right = 20
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_75u2n"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
-corner_radius_bottom_right = 20
-corner_detail = 5
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3wlde"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
-bg_color = Color(0.78431374, 0.78431374, 0.78431374, 1)
-corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
 corner_detail = 5
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ui567"]
@@ -161,8 +120,21 @@ metadata/_edit_vertical_guides_ = [25.0, 1775.0]
 [node name="topBar" type="Control" parent="." unique_id=1882378649]
 layout_mode = 1
 anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 28.0
+offset_top = 26.0
+offset_right = 68.0
+offset_bottom = 66.0
+
+[node name="Panel2" type="Panel" parent="topBar" unique_id=869081162]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.22500002
+anchor_top = -0.2
+anchor_right = 6.65
+anchor_bottom = 2.225
+theme = ExtResource("2_75u2n")
+theme_override_styles/panel = SubResource("StyleBoxFlat_4ou8l")
+metadata/_edit_use_anchors_ = true
 
 [node name="save" type="Button" parent="topBar" unique_id=1227945595]
 layout_mode = 1
@@ -172,7 +144,7 @@ anchor_bottom = -0.0016666667
 offset_left = -2.0
 offset_right = 124.0
 focus_mode = 0
-theme = ExtResource("2_75u2n")
+theme = ExtResource("2_uvmgo")
 text = "Save"
 icon_alignment = 1
 vertical_icon_alignment = 0
@@ -182,12 +154,14 @@ metadata/_edit_use_anchors_ = true
 [node name="edit" type="Button" parent="topBar" unique_id=316008742]
 layout_mode = 1
 anchors_preset = -1
+anchor_left = 0.275
 anchor_top = -0.0016666667
-anchor_bottom = -0.0016666667
+anchor_right = 0.275
+anchor_bottom = 2.0483334
 offset_left = 122.0
 offset_right = 246.0
 focus_mode = 0
-theme = ExtResource("2_75u2n")
+theme = ExtResource("2_uvmgo")
 text = "Edit"
 icon_alignment = 1
 vertical_icon_alignment = 0
@@ -208,17 +182,30 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
+[node name="Panel" type="Panel" parent="leftBar" unique_id=924355611]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.14285715
+anchor_top = -0.0058685457
+anchor_right = 1.0252101
+anchor_bottom = 0.50117373
+theme = ExtResource("2_75u2n")
+theme_override_styles/panel = SubResource("StyleBoxFlat_4ou8l")
+metadata/_edit_use_anchors_ = true
+
 [node name="furnish" type="Button" parent="leftBar" unique_id=985358534 node_paths=PackedStringArray("furnishPanels")]
 layout_mode = 1
 anchors_preset = -1
-anchor_top = -0.005
-anchor_bottom = -0.005
+anchor_left = 0.22689071
+anchor_top = 0.006737096
+anchor_right = 0.34453782
+anchor_bottom = 0.006737096
 offset_left = -2.0
 offset_right = 115.0
 offset_bottom = 157.0
+scale = Vector2(0.7, 0.7)
 focus_mode = 0
-theme = ExtResource("2_75u2n")
-theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme = ExtResource("2_uvmgo")
 text = "Furniture"
 icon = ExtResource("3_sykos")
 icon_alignment = 1
@@ -231,14 +218,17 @@ metadata/_edit_use_anchors_ = true
 [node name="measure" type="Button" parent="leftBar" unique_id=1833586362]
 layout_mode = 1
 anchors_preset = -1
-anchor_top = -0.0016666667
-anchor_bottom = -0.0016666667
+anchor_left = 0.22689071
+anchor_top = 0.010070407
+anchor_right = 0.22689076
+anchor_bottom = 0.010070407
 offset_left = -2.0
 offset_top = 151.0
 offset_right = 124.0
 offset_bottom = 308.0
+scale = Vector2(0.7, 0.7)
 focus_mode = 0
-theme = ExtResource("2_75u2n")
+theme = ExtResource("2_uvmgo")
 text = "Measure"
 icon = ExtResource("4_ag7bs")
 icon_alignment = 1
@@ -249,54 +239,66 @@ metadata/_edit_use_anchors_ = true
 [node name="DToggle" type="Button" parent="leftBar" unique_id=975784492]
 layout_mode = 1
 anchors_preset = -1
-anchor_top = -0.004166667
-anchor_bottom = -0.004166667
+anchor_left = 0.22689071
+anchor_top = 0.0075704367
+anchor_right = 0.22689076
+anchor_bottom = 0.0075704367
 offset_left = -2.0
 offset_top = 302.0
 offset_right = 124.0
 offset_bottom = 459.0
+scale = Vector2(0.7, 0.7)
 focus_mode = 0
-theme = ExtResource("2_75u2n")
+theme = ExtResource("2_uvmgo")
 text = "2D/3D"
+icon = ExtResource("5_c4s3y")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
 script = ExtResource("3_jviy6")
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel2" type="Panel" parent="leftBar" unique_id=456854949]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.14285715
+anchor_top = 0.86619717
+anchor_right = 2.159664
+anchor_bottom = 1.0117371
+theme = ExtResource("2_75u2n")
+theme_override_styles/panel = SubResource("StyleBoxFlat_4ou8l")
 metadata/_edit_use_anchors_ = true
 
 [node name="undo" type="Button" parent="leftBar" unique_id=381374895]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.224
-anchor_top = 0.34507042
-anchor_right = 0.224
-anchor_bottom = 0.34507042
+anchor_top = 0.34624413
+anchor_right = 0.22400005
+anchor_bottom = 0.34624413
 offset_left = -2.0
 offset_top = 453.0
 offset_right = 104.5
 offset_bottom = 560.0
 focus_mode = 0
-theme = ExtResource("2_75u2n")
-theme_override_styles/normal = SubResource("StyleBoxFlat_pfenr")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_ffdxr")
-theme_override_styles/hover = SubResource("StyleBoxFlat_gpre3")
+theme = ExtResource("2_uvmgo")
 text = "Undo"
 metadata/_edit_use_anchors_ = true
 
 [node name="redo" type="Button" parent="leftBar" unique_id=1175356954]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.22208612
-anchor_top = 0.34507042
-anchor_right = 0.22208618
-anchor_bottom = 0.34507042
+anchor_left = 0.3327731
+anchor_top = 0.34624413
+anchor_right = 0.33277315
+anchor_bottom = 0.34624413
 offset_left = 104.4
 offset_top = 453.0
 offset_right = 209.4
 offset_bottom = 560.0
 focus_mode = 0
-theme = ExtResource("2_75u2n")
+theme = ExtResource("2_uvmgo")
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_styles/normal = SubResource("StyleBoxFlat_8lirb")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_75u2n")
-theme_override_styles/hover = SubResource("StyleBoxFlat_3wlde")
 text = "Redo"
 metadata/_edit_use_anchors_ = true
 
@@ -329,6 +331,7 @@ offset_left = 12.0
 offset_top = 1.0
 offset_right = 164.0
 offset_bottom = 65.0
+theme = ExtResource("2_uvmgo")
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "Return"
 

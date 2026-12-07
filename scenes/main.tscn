@@ -2,8 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://clpfsusflrl37" path="res://scenes/room1.tscn" id="1_sugp2"]
 [ext_resource type="PackedScene" uid="uid://bxwyxpubw8kdd" path="res://scenes/mainUI.tscn" id="2_jyhfs"]
-[ext_resource type="Theme" uid="uid://bb8671whacxvp" path="res://assets/baseTheme.tres" id="3_jyhfs"]
 [ext_resource type="Script" uid="uid://lkj0gx1f2ebi" path="res://scripts/free_camera.gd" id="3_tbgi4"]
+[ext_resource type="Texture2D" uid="uid://gv4dht1en40s" path="res://assets/img/projector.png" id="4_tipki"]
 [ext_resource type="Environment" uid="uid://dodb15h6v0udy" path="res://assets/globalEnvironment.tres" id="5_tbgi4"]
 [ext_resource type="Material" uid="uid://c8kaxq0gakere" path="res://assets/infiniteGridMaterial.tres" id="6_tefeu"]
 [ext_resource type="Script" uid="uid://ci27qunxgarnn" path="res://scripts/locked_camera.gd" id="7_o6xl0"]
@@ -24,18 +24,14 @@ environment = ExtResource("5_tbgi4")
 
 [node name="MainUI" parent="CanvasLayer" unique_id=931437319 instance=ExtResource("2_jyhfs")]
 
-[node name="CamNotif" type="Label" parent="CanvasLayer" unique_id=250989167]
+[node name="CamNotif" type="TextureRect" parent="CanvasLayer" unique_id=896522919]
 visible = false
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -250.5
-offset_right = 250.5
-offset_bottom = 64.0
-grow_horizontal = 2
-theme = ExtResource("3_jyhfs")
-text = "Camera Mode Enabled"
-metadata/_edit_use_anchors_ = true
+offset_left = 10.0
+offset_top = 197.0
+offset_right = 123.0
+offset_bottom = 310.0
+texture = ExtResource("4_tipki")
+expand_mode = 1
 
 [node name="FreeCamera" type="CharacterBody3D" parent="." unique_id=528166946 node_paths=PackedStringArray("camNotsif")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.883449, 3.8755722, 0)

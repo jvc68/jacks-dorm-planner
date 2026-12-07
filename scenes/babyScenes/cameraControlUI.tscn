@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://8cdygloi8yvw"]
 
-[ext_resource type="Theme" uid="uid://bb8671whacxvp" path="res://assets/baseTheme.tres" id="1_1dboj"]
+[ext_resource type="Theme" uid="uid://bb8671whacxvp" path="res://assets/themes/baseTheme.tres" id="1_1dboj"]
 [ext_resource type="StyleBox" uid="uid://527fbljud6tt" path="res://assets/buttonTheme/circularButton.tres" id="2_5ojwx"]
 [ext_resource type="Script" uid="uid://d1mof1ic4fka0" path="res://scripts/zoom_controls.gd" id="3_fp64j"]
 

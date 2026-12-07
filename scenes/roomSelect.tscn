@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://caobp7d6n6y37"]
 
-[ext_resource type="Theme" uid="uid://bb8671whacxvp" path="res://assets/baseTheme.tres" id="1_x6svs"]
+[ext_resource type="Theme" uid="uid://bb8671whacxvp" path="res://assets/themes/baseTheme.tres" id="1_x6svs"]
 [ext_resource type="Texture2D" uid="uid://bknnx4pg0xpve" path="res://assets/img/house.png" id="2_c6qu7"]
 [ext_resource type="Script" uid="uid://gvlheerrlc5v" path="res://scripts/roomButton.gd" id="2_m4br2"]
 
